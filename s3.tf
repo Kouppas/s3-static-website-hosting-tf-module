@@ -2,7 +2,7 @@ resource "aws_s3_bucket" "this" {
   bucket = local.bucket_name
 
   tags = {
-    Site   = var.site-name
+    Site   = var.site_name
     Environment = var.env
   }
 }
@@ -17,7 +17,7 @@ resource "aws_s3_bucket_public_access_block" "this" {
 }
 
 
-resource "aws_s3_object" "index-object" {
+resource "aws_s3_object" "this" {
   bucket       = aws_s3_bucket.this.id
   key          = "index.html"
   content      = data.http.index.response_body
